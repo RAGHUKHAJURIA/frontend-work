@@ -1,0 +1,135 @@
+/* Fonts are loaded via next/font in app/layout.tsx */
+@import "tailwindcss";
+
+:root {
+  --font-fraunces: 'Fraunces', Georgia, serif;
+  --font-dm-sans: 'DM Sans', system-ui, sans-serif;
+  /* New font variables from next/font (set on <html> in layout.tsx) */
+  /* --font-serif and --font-sans are injected by next/font */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-dm-sans);
+  background-color: #FAFAF8;
+  color: #1A1A1A;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Staggered animation utility classes */
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+.animate-delay-600 { animation-delay: 600ms; }
+.animate-delay-700 { animation-delay: 700ms; }
+.animate-delay-800 { animation-delay: 800ms; }
+
+/* Hidden until animated */
+.opacity-0-init {
+  opacity: 0;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f5f5f0;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4c8;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a3a394;
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid #F97316;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Card transitions */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+}
+
+/* Agent pipeline */
+.agent-node {
+  transition: all 0.3s ease;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #F97316, #fb923c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Score ring animation */
+@keyframes ringFill {
+  from { stroke-dashoffset: 283; }
+  to { stroke-dashoffset: var(--ring-offset); }
+}
+
+.score-ring-fill {
+  animation: ringFill 1.2s ease-out forwards;
+}
+
+/* Connector line animation */
+@keyframes connectLine {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.connect-animate {
+  animation: connectLine 0.8s ease-out forwards;
+}
+
+/* Layer validation stagger */
+.layer-row {
+  opacity: 0;
+  animation: fadeUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Pulse for active agent */
+@keyframes agentPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.5); }
+  50% { box-shadow: 0 0 0 16px rgba(249, 115, 22, 0); }
+}
+
+.agent-active {
+  animation: agentPulse 1.5s ease-in-out infinite;
+}
+
+/* Timeline */
+.timeline-dot-pulse {
+  animation: agentPulse 1.5s ease-in-out infinite;
+}
+
+/* Offline banner */
+.offline-banner-enter {
+  animation: fadeUp 0.3s ease-out forwards;
+}
